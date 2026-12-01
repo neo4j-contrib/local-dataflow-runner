@@ -76,11 +76,13 @@ Create a local spec file, let's save it somewhere (the rest of the guide assumes
 
 ```json
 {
+  "version": "1",
   "sources": [
     {
       "type": "text",
       "name": "persons",
-      "ordered_field_names": "id",
+      "format": "excel",
+      "header": ["id"],
       "data": [
         ["person0"],
         ["person1"],
@@ -90,25 +92,31 @@ Create a local spec file, let's save it somewhere (the rest of the guide assumes
       ]
     }
   ],
-  "targets": [
-    {
-      "node": {
+  "targets": {
+    "nodes": [
+      {
         "source": "persons",
         "name": "person import",
-        "mode": "merge",
-        "mappings": {
-          "labels": [
-            "\"Person\""
-          ],
-          "properties": {
-            "keys": [
-              {"id": "id"}
-            ]
+        "write_mode": "merge",
+        "labels": ["Person"],
+        "properties": [
+          {
+            "source_field": "id",
+            "target_property": "id"
           }
+        ],
+        "schema": {
+          "key_constraints": [
+            {
+              "name": "person_id_key",
+              "label": "Person",
+              "properties": ["id"]
+            }
+          ]
         }
       }
-    }
-  ]
+    ]
+  }
 }
 ```
 
